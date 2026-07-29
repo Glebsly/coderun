@@ -52,18 +52,22 @@ func main() {
 	}
 
 	biggest = 1
-	coor = []int{0, 0}
+	coor = []int{1, 1}
 
-	if height == 1 {
+	if height == 1 || width == 1 {
 		fmt.Println(biggest)
-		fmt.Println(coor)
+		fmt.Println(coor[0], coor[1])
 		return
 	}
 
-	for i := 1; i < height; i++ {
-		for j := 1; j < width; j++ {
+	for i := 0; i < height; i++ {
+		for j := 0; j < width; j++ {
+			if i == 0 || j == 0 {
+				am[i][j] = field[i][j]
+				continue
+			}
 			if field[i][j] == 1 {
-				am[i][j] = 1 + min(field[i][j-1], field[i-1][j], field[i-1][j-1])
+				am[i][j] = 1 + min(am[i][j-1], am[i-1][j], am[i-1][j-1])
 			}
 		}
 	}
@@ -72,12 +76,12 @@ func main() {
 		for j := 1; j < width; j++ {
 			if am[i][j] >= biggest {
 				biggest = am[i][j]
-				coor = []int{i - am[i][j] + 1, j - am[i][j] + 1}
+				coor = []int{i - am[i][j] + 2, j - am[i][j] + 2}
 			}
 		}
 	}
 
 	fmt.Println(biggest)
-	fmt.Println(coor)
+	fmt.Println(coor[0], coor[1])
 
 }
